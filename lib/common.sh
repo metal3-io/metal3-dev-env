@@ -270,6 +270,8 @@ export NODES_FILE="${NODES_FILE:-${WORKING_DIR}/ironic_nodes.json}"
 export FAKE_NODES_FILE="${FAKE_NODES_FILE:-${WORKING_DIR}/fake_nodes.json}"
 export NODES_PLATFORM="${NODES_PLATFORM:-libvirt}"
 export ANSIBLE_VENV="${ANSIBLE_VENV:-"${WORKING_DIR}/venv"}"
+export CONTAINER_CACHE_DIR="${CONTAINER_CACHE_DIR:-"${WORKING_DIR}/containers"}"
+export CRANE_IMAGE="gcr.io/go-containerregistry/crane@sha256:1f968817b95790bed063f71175aa6b8ff879fa17064020415f3e18bb6e6a36e1"
 # shellcheck disable=SC2034
 ANSIBLE="${ANSIBLE_VENV}/bin/ansible"
 
