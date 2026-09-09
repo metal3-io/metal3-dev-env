@@ -218,5 +218,11 @@
 # export NODES_PLATFORM="fake"
 # export FAKE_IPA_IMAGE=192.168.111.1:5000/localimages/fake-ipa
 
-# Whether to use ironic-standalone-operator to deploy Ironic.
+# Whether to use ironic-standalone-operator (IRSO) to deploy Ironic in-cluster.
+# This is the default and is what CI always uses.
 # export USE_IRSO="true"
+
+# When USE_IRSO="false" (development only), Ironic is deployed with the
+# deploy.sh / run_local_ironic.sh scripts that ship with metal3-dev-env in the
+# tools/ directory: as local containers on kind and tilt, and in-cluster
+# (deploy.sh) on minikube.
