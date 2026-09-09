@@ -33,6 +33,8 @@ for i in {1..8}; do
     echo "Waiting for cert-manager webhooks to be ready... Attempt $i/8"
     sleep 15
 done
+# Tilt runs Ironic as local host containers (launch_ironic does this for any
+# cluster that is not minikube).
 launch_ironic
 # deploy bmo in order to generate ironic credentials and tls
 launch_baremetal_operator
