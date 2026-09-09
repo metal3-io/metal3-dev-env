@@ -124,6 +124,7 @@ assured that they are persisted.
 | IPA_FLAVOR | The middle part of the name of the IPA archive | | centos9 |
 | IRSOREPO | Ironic Standalone Operator git repository URL | | https://github.com/metal3-io/ironic-standalone-operator.git |
 | IRSOBRANCH | Ironic Standalone Operator git repository branch to checkout | | main |
+| USE_IRSO | Deploy Ironic in-cluster using the ironic-standalone-operator (IRSO). This is the default. Set to "false" only for local development: Ironic then runs as local containers on kind and tilt (tools/run_local_ironic.sh), or in-cluster on minikube (tools/deploy.sh) | "true","false" | "true" |
 | IRSOCOMMIT | Ironic Standalone Operator git commit to checkout on IRSOBRANCH | | HEAD |
 <!-- markdownlint-enable MD034 -->
 
