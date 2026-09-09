@@ -22,6 +22,11 @@ if [[ "${MANAGE_PRO_BRIDGE}" = "y" ]]; then
     # sudo ifconfig provisioning 172.22.0.1 netmask 255.255.255.0 up
     # Use ip command. ifconfig commands are deprecated now.
     sudo ip link set provisioning up
+    # Only assign the base provisioner IP. The cluster provisioner IP (VIP) is
+    # owned by keepalived: in-cluster (IRSO / deploy.sh) it lives in the
+    # cluster node, and with local containers the host keepalived container
+    # adds it. Pinning it here would duplicate the VIP on the provisioning
+    # bridge and send Ironic traffic to the host.
     if [[ "${BARE_METAL_PROVISIONER_SUBNET_IPV6_ONLY}" = "true" ]]; then
         sudo ip -6 addr add "${BARE_METAL_PROVISIONER_IP}"/"${BARE_METAL_PROVISIONER_CIDR}" dev ironicendpoint
       else
