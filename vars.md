@@ -127,6 +127,7 @@ assured that they are persisted.
 | IRSOCOMMIT | Ironic Standalone Operator git commit to checkout on IRSOBRANCH | | HEAD |
 | VM_DNS_SERVER_V4 | DNS server for resolving hostnames in the provisioned VM | IPv4 Address | 8.8.8.8 |
 | VM_DNS_SERVER_V6 | DNS server for resolving hostnames in the provisioned VM | IPv6 Address | 2001:4860:4860::8888 |
+| VERBOSE_LOGS | Enable verbose logging, best experience if is set into parent shell environment, if used in config_user, it gets parsed in lib/common | "true","false" | "true" |
 <!-- markdownlint-enable MD034 -->
 
 **NOTE** `(BMO/CAPI/CAPM3/IPAM)RELEASE` variables are also affecting the
