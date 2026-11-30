@@ -422,6 +422,10 @@ export KIND_NODE_IMAGE="${KIND_NODE_IMAGE:-${DOCKER_HUB_PROXY}/kindest/node:${KI
 export TILT_VERSION="${TILT_VERSION:-v0.32.3}"
 export TILT_SHA256="${TILT_SHA256:-b30ebbba68d4fd04f8afa11efc439515241dbcc2582eac2ced3e9fad09ce8318}"
 
+# DNS server for provisioned nodes
+export VM_DNS_SERVER_V4="${VM_DNS_SERVER_V4:-8.8.8.8}"
+export VM_DNS_SERVER_V6="${VM_DNS_SERVER_V6:-2001:4860:4860::8888}"
+
 # Ansible 13 requires Python 3.12+ on the control node. Upgrade the CI-tested
 # Ubuntu 24.04 and CentOS Stream 10 hosts; leave the existing default elsewhere.
 if [[ "${DISTRO}" = "ubuntu24" ]] || [[ "${DISTRO}" = "centos10" ]]; then
