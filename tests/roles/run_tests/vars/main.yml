@@ -62,6 +62,8 @@ CILIUM_VERSION: "{{ lookup('env', 'CILIUM_VERSION') | default('v1.18.0', true) }
 CNI_PROVIDER: "{{ lookup('env', 'CNI_PROVIDER') | default('calico', true) }}"
 DOCKER_HUB_PROXY: "{{ lookup('env', 'DOCKER_HUB_PROXY') }}"
 WORKING_DIR: "{{ lookup('env', 'WORKING_DIR') | default('/opt/metal3-dev-env', true) }}"
+DNS_V4: "{{ lookup('env', 'VM_DNS_SERVER_V4') | default('8.8.8.8', true) }}"
+DNS_V6: "{{ lookup('env', 'VM_DNS_SERVER_V6') | default('2001:4860:4860::8888', true) }}"
 
 # Environment variables for deployment. IMAGE_OS can be centos or ubuntu, change accordingly to your needs.
 IMAGE_OS: "{{ lookup('env', 'IMAGE_OS') | default('centos', true) }}"
