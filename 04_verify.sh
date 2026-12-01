@@ -102,9 +102,18 @@ check_bm_hosts() {
     # Skip introspection verification if no BMH applied
     if [[ "${SKIP_APPLY_BMH}" != "true" ]]; then
         # Verify the introspection completed successfully
+        PROV_STATE="$(echo "${BARE_METAL_HOST}" | jq -r '.status.provisioning.state')"
         RESULT_STR="${NAME} Baremetalhost introspecting completed"
-        is_in "$(echo "${BARE_METAL_HOST}" | jq -r '.status.provisioning.state')" \
-            "ready available"
+        is_in "${PROV_STATE}" "ready available provisioned"
+
+        # Only assert the VM is powered on when the host is provisioned.
+        # In ready/available the power state depends on history: hosts are
+        # usually left on after inspection, but off after a deprovision.
+        # Only a provisioned host is expected to be on.
+        if [[ "${PROV_STATE}" == "provisioned" ]]; then
+            RESULT_STR="${NAME} Baremetalhost VM is running"
+            equals "$(echo "${BARE_METAL_HOST}" | jq -r '.status.poweredOn')" "true"
+        fi
     fi
 
     echo ""
