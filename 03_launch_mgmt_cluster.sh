@@ -741,14 +741,17 @@ build_ipxe_firmware()
     fi
 
     if [[ ! -r "${IPXE_SOURCE_DIR}" ]]; then
-        git clone --depth 1 --branch "${IPXE_RELEASE_BRANCH}" \
-            "https://github.com/ipxe/ipxe.git" "${IPXE_SOURCE_DIR}"
+        rm -rf "${ipxe_tmp_source}"
+        git clone --depth 1 "https://github.com/ipxe/ipxe.git" "${ipxe_tmp_source}"
+        git -C "${ipxe_tmp_source}" fetch --depth 1 origin "${IPXE_RELEASE_BRANCH}"
+        git -C "${ipxe_tmp_source}" checkout -q FETCH_HEAD
+        mv "${ipxe_tmp_source}" "${IPXE_SOURCE_DIR}"
         chmod -R 777 "${IPXE_SOURCE_DIR}"
     elif [[ "${IPXE_SOURCE_FORCE_UPDATE}" = "true" ]]; then
         rm -rf "${ipxe_tmp_source}"
-        # shellcheck disable=SC2086
-        git clone --depth 1 --branch "${IPXE_RELEASE_BRANCH}" \
-            "https://github.com/ipxe/ipxe.git" "${ipxe_tmp_source}"
+        git clone --depth 1 "https://github.com/ipxe/ipxe.git" "${ipxe_tmp_source}"
+        git -C "${ipxe_tmp_source}" fetch --depth 1 origin "${IPXE_RELEASE_BRANCH}"
+        git -C "${ipxe_tmp_source}" checkout -q FETCH_HEAD
         rm -rf "${IPXE_SOURCE_DIR}"
         mv "${ipxe_tmp_source}" "${IPXE_SOURCE_DIR}"
         rm -rf "${ipxe_tmp_source}"
@@ -772,6 +775,7 @@ build_ipxe_firmware()
         -e "${IPXE_ENABLE_TLS_CENV_ARG}" \
         -e "${IPXE_ENABLE_IPV6_CENV_ARG}" \
         -e "IPXE_CHAIN_HOST=${IRONIC_HOST_IP}" \
+        -e "IPXE_RELEASE_BRANCH=${IPXE_RELEASE_BRANCH}" \
         ${certs_mounts[@]} \
         -v "${IRONIC_DATA_DIR}":/shared \
         "${ipxe_builder_image}"
