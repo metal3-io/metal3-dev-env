@@ -3,6 +3,18 @@
     name: firewalld
     state: started
     enabled: yes
+  register: firewalld_service
+
+# The service can report started before the daemon answers D-Bus calls,
+# and ansible.posix.firewalld with immediate: yes fails in that window.
+- name: "firewalld: Wait for firewalld to accept commands"
+  command: firewall-cmd --get-default-zone
+  register: firewalld_ready
+  until: firewalld_ready.rc == 0
+  retries: 30
+  delay: 2
+  changed_when: false
+  when: firewalld_service is changed
 
 - ansible.posix.firewalld:
     zone: libvirt
