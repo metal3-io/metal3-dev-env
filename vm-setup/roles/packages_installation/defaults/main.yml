@@ -60,6 +60,7 @@ packages:
     - docker-py
     - jmespath
     - passlib
+    - bcrypt
   centos:
     common:
       packages:
