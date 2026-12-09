@@ -184,6 +184,17 @@
       ],
       "depNameTemplate": "registry",
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^tests/roles/run_tests/vars/main\\.yml$/"
+      ],
+      "matchStrings": [
+        "CILIUM_VERSION:.*default\\('(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)'"
+      ],
+      "depNameTemplate": "cilium/cilium",
+      "datasourceTemplate": "github-releases"
     }
   ]
 }
