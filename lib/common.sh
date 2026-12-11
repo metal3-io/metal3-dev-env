@@ -429,9 +429,9 @@ export VM_DNS_SERVER_V6="${VM_DNS_SERVER_V6:-2001:4860:4860::8888}"
 # Ansible 13 requires Python 3.12+ on the control node. Upgrade the CI-tested
 # Ubuntu 24.04 and CentOS Stream 10 hosts; leave the existing default elsewhere.
 if [[ "${DISTRO}" = "ubuntu24" ]] || [[ "${DISTRO}" = "centos10" ]]; then
-    export ANSIBLE_VERSION="${ANSIBLE_VERSION:-13.8.0}"
+    export ANSIBLE_VERSION="${ANSIBLE_VERSION:-15.1.0}"
 else
-    export ANSIBLE_VERSION="${ANSIBLE_VERSION:-10.7.0}"
+    export ANSIBLE_VERSION="${ANSIBLE_VERSION:-15.1.0}"
 fi
 
 # Test and verification related variables
