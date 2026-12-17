@@ -4,8 +4,8 @@
 IMAGE_OS="$(echo "${IMAGE_OS:-centos}" | tr '[:upper:]' '[:lower:]')"
 export "${IMAGE_OS?}"
 if [[ "${IMAGE_OS}" == "ubuntu" ]]; then
-  export IMAGE_NAME="${IMAGE_NAME:-UBUNTU_24.04_NODE_IMAGE_K8S_v1.37.0.qcow2}"
-  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/EouRmQcJMDYxa9w3a5niS-nQ3sT13ztwSTZIG-5DOWYpm9iumKmi7OTsdEU1A8DS/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
+  export IMAGE_NAME="${IMAGE_NAME:-UBUNTU_24.04_NODE_IMAGE_K8S_v1.38.0.qcow2}"
+  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/jdnxqfsh1eiybyLSHOl2VkCC9Cvd6_z6-C0aqGF34Ketk0mJqSK-dPvDKHcrUYdr/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
 elif [[ "${IMAGE_OS}" == "FCOS" ]]; then
   export IMAGE_NAME="${IMAGE_NAME:-fedora-coreos-32.20200923.2.0-openstack.x86_64.qcow2.xz}"
   export IMAGE_LOCATION="${IMAGE_LOCATION:-https://builds.coreos.fedoraproject.org/prod/streams/testing/builds/32.20200923.2.0/x86_64}"
@@ -13,14 +13,14 @@ elif [[ "${IMAGE_OS}" == "FCOS-ISO" ]]; then
   export IMAGE_NAME="${IMAGE_NAME:-fedora-coreos-33.20201201.2.1-live.x86_64.iso}"
   export IMAGE_LOCATION="${IMAGE_LOCATION:-https://builds.coreos.fedoraproject.org/prod/streams/testing/builds/33.20201201.2.1/x86_64}"
 elif [[ "${IMAGE_OS}" == "centos" ]]; then
-  export IMAGE_NAME="${IMAGE_NAME:-CENTOS_10_NODE_IMAGE_K8S_v1.37.0.qcow2}"
-  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/qBVVBPA7b72OTvcnLaKDkn7N4_YmWeVlBvaIsEnzX9EHGqBXQZyFxG15piXNjYot/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
+  export IMAGE_NAME="${IMAGE_NAME:-CENTOS_10_NODE_IMAGE_K8S_v1.38.0.qcow2}"
+  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/6BxdGcjawEn0f31qucQRph0cb1FzCTBTexn07gwKGE9mQuNzXORokyo-3hFm1oEB/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
 elif [[ "${IMAGE_OS}" == "flatcar" ]]; then
   export IMAGE_NAME="${IMAGE_NAME:-flatcar_production_qemu_image.img.bz2}"
   export IMAGE_LOCATION="${IMAGE_LOCATION:-https://stable.release.flatcar-linux.net/amd64-usr/current/}"
 elif [[ "${IMAGE_OS}" == "leap" ]]; then
-  export IMAGE_NAME="${IMAGE_NAME:-LEAP_15_6_NODE_IMAGE_K8S_v1.37.0.qcow2}"
-  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/GcnMwhSDRk_PwFkJKuiwF1Fa2CdmikeY-lktiV4isnojwjXoEwETHc-GFqQOKoxW/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
+  export IMAGE_NAME="${IMAGE_NAME:-LEAP_15_6_NODE_IMAGE_K8S_v1.38.0.qcow2}"
+  export IMAGE_LOCATION="${IMAGE_LOCATION:-https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/c2xicmwcxFgTr2PicAd0EQD5ca7EqgyzO0DAGt2P91AzQJQI9Dds8CCo3NanroQp/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o}"
 else
   export IMAGE_NAME="${IMAGE_NAME:-cirros-0.5.2-x86_64-disk.img}"
   export IMAGE_LOCATION="${IMAGE_LOCATION:-http://download.cirros-cloud.net/0.5.2}"
