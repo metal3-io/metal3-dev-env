@@ -189,11 +189,7 @@ else
   exit 1
 fi
 
-if [[ "${CAPM3RELEASEBRANCH}" == "release-1.11" ]]; then
-  export CAPM3BRANCH="${CAPM3BRANCH:-release-1.11}"
-  export IPAMBRANCH="${IPAMBRANCH:-release-1.11}"
-  export CAPM3_VERSION="v1beta1"
-elif [[ "${CAPM3RELEASEBRANCH}" == "release-1.12" ]]; then
+if [[ "${CAPM3RELEASEBRANCH}" == "release-1.12" ]]; then
   export CAPM3BRANCH="${CAPM3BRANCH:-release-1.12}"
   export IPAMBRANCH="${IPAMBRANCH:-release-1.12}"
   export CAPM3_VERSION="v1beta1"
@@ -203,6 +199,10 @@ elif [[ "${CAPM3RELEASEBRANCH}" == "release-1.13" ]]; then
 elif [[ "${CAPM3RELEASEBRANCH}" == "release-1.14" ]]; then
   export CAPM3BRANCH="${CAPM3BRANCH:-release-1.14}"
   export IPAMBRANCH="${IPAMBRANCH:-release-1.14}"
+elif [[ "${CAPM3RELEASEBRANCH}" == "release-1.15" ]]; then
+  export CAPM3BRANCH="${CAPM3BRANCH:-release-1.15}"
+  export IPAMBRANCH="${IPAMBRANCH:-release-1.15}"
+  export CAPM3_VERSION="v1beta2"
 else
   export CAPM3BRANCH="${CAPM3BRANCH:-main}"
   export IPAMBRANCH="${IPAMBRANCH:-main}"
@@ -309,15 +309,7 @@ export FAKE_IPA_IMAGE="${FAKE_IPA_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/fake-ip
 export FKAS_IMAGE="${FKAS_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/metal3-fkas}"
 
 # CAPM3 and IPAM controller images
-if [[ "${CAPM3RELEASEBRANCH}" = "release-1.11" ]]; then
-  export CAPM3_IMAGE=${CAPM3_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/cluster-api-provider-metal3:release-1.11"}
-  export IPAM_IMAGE=${IPAM_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ip-address-manager:release-1.11"}
-  export BARE_METAL_OPERATOR_IMAGE=${BARE_METAL_OPERATOR_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/baremetal-operator:release-0.11"}
-  export IRONIC_KEEPALIVED_IMAGE=${IRONIC_KEEPALIVED_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/keepalived:main"}
-  export IRONIC_IMAGE=${IRONIC_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ironic:release-31.0"}
-  export IRSO_IRONIC_VERSION="31.0"
-  export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-release-0.11}}"
-elif [[ "${CAPM3RELEASEBRANCH}" = "release-1.12" ]]; then
+if [[ "${CAPM3RELEASEBRANCH}" = "release-1.12" ]]; then
   export CAPM3_IMAGE=${CAPM3_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/cluster-api-provider-metal3:release-1.12"}
   export IPAM_IMAGE=${IPAM_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ip-address-manager:release-1.12"}
   export BARE_METAL_OPERATOR_IMAGE=${BARE_METAL_OPERATOR_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/baremetal-operator:release-0.12"}
@@ -347,6 +339,16 @@ elif [[ "${CAPM3RELEASEBRANCH}" = "release-1.14" ]]; then
   export IRSOBRANCH="${IRSOBRANCH:-release-0.11}"
   export IRSO_TAG="${IRSO_TAG:-release-0.11}"
   export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-release-0.14}}"
+elif [[ "${CAPM3RELEASEBRANCH}" = "release-1.15" ]]; then
+  export CAPM3_IMAGE=${CAPM3_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/cluster-api-provider-metal3:release-1.15"}
+  export IPAM_IMAGE=${IPAM_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ip-address-manager:release-1.15"}
+  export BARE_METAL_OPERATOR_IMAGE=${BARE_METAL_OPERATOR_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/baremetal-operator:release-0.15"}
+  export IRONIC_KEEPALIVED_IMAGE=${IRONIC_KEEPALIVED_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/keepalived:main_2026-08-03_8711a4306496d8c5cf12bbf1dc842e4603fe076d"}
+  export IRONIC_IMAGE=${IRONIC_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ironic:release-39.0"}
+  export IRSO_IRONIC_VERSION="39.0"
+  export IRSOBRANCH="${IRSOBRANCH:-release-0.12}"
+  export IRSO_TAG="${IRSO_TAG:-release-0.12}"
+  export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-release-0.15}}"
 else
   export CAPM3_IMAGE="${CAPM3_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/cluster-api-provider-metal3:main}"
   export IPAM_IMAGE="${IPAM_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/ip-address-manager:main}"
