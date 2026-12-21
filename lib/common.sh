@@ -169,7 +169,6 @@ export USE_IRSO="${USE_IRSO:-false}"
 export IRSOPATH="${IRSOPATH:-${M3PATH}/ironic-standalone-operator}"
 export IRSO_BASE_URL="${IRSO_BASE_URL:-metal3-io/ironic-standalone-operator}"
 export IRSOREPO="${IRSOREPO:-https://github.com/${IRSO_BASE_URL}}"
-export IRSOBRANCH="${IRSOBRANCH:-main}"
 
 
 if [[ "${CAPM3RELEASEBRANCH}" == "main" ]]; then
@@ -358,6 +357,9 @@ else
   export IRSO_TAG="${IRSO_TAG:-latest}"
   export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-main}}"
 fi
+
+# Apply the fallback only after release-specific defaults have been selected.
+export IRSOBRANCH="${IRSOBRANCH:-main}"
 
 # IPXE support image
 export IPXE_BUILDER_IMAGE="${IPXE_BUILDER_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/ipxe-builder}"
