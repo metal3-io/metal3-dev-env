@@ -123,7 +123,7 @@ assured that they are persisted.
 | IPA_BRANCH | The last part of the name of the IPA archive | | master |
 | IPA_FLAVOR | The middle part of the name of the IPA archive | | centos9 |
 | IRSOREPO | Ironic Standalone Operator git repository URL | | https://github.com/metal3-io/ironic-standalone-operator.git |
-| IRSOBRANCH | Ironic Standalone Operator git repository branch to checkout; explicit overrides take precedence | | `release-0.9`, `release-0.10`, or `release-0.11` for CAPM3 `release-1.12`, `release-1.13`, or `release-1.14`, respectively; otherwise `main` |
+| IRSOBRANCH | Ironic Standalone Operator git repository branch to checkout; explicit overrides take precedence | | `release-0.9`, `release-0.10`, `release-0.11`, or `release-0.12` for CAPM3 `release-1.12`, `release-1.13`, `release-1.14`, or `release-1.15`, respectively; otherwise `main` |
 | IRSOCOMMIT | Ironic Standalone Operator git commit to checkout on IRSOBRANCH | | HEAD |
 | VM_DNS_SERVER_V4 | DNS server for resolving hostnames in the provisioned VM | IPv4 Address | 8.8.8.8 |
 | VM_DNS_SERVER_V6 | DNS server for resolving hostnames in the provisioned VM | IPv6 Address | 2001:4860:4860::8888 |
