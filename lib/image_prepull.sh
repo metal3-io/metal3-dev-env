@@ -86,5 +86,17 @@ fi
 # Pulling all the images except any local image.
 for IMAGE_VAR in $(env | grep -v "_LOCAL_IMAGE=" | grep "_IMAGE=" | grep -o "^[^=]*") ; do
 	IMAGE="${!IMAGE_VAR}"
-	sudo "${CONTAINER_RUNTIME}" pull --platform="${LOCAL_CONTAINER_PLATFORM}" "${IMAGE}"
+	# Save the image into tarball locally using docker/podman compatible legacy
+	# format.
+	mkdir -p "${CONTAINER_CACHE_DIR}"
+	if [[ ! -f "${CONTAINER_CACHE_DIR}/${IMAGE_VAR}.tar" ]]; then
+		sudo "${CONTAINER_RUNTIME}" run --rm --network host \
+			-v "${CONTAINER_CACHE_DIR}:/crane-tmp:rw,z" \
+			--user "${SUDO_UID:-$(id -u)}:${SUDO_GID:-$(id -g)}" \
+			"${CRANE_IMAGE}" pull \
+				--platform="${LOCAL_CONTAINER_PLATFORM}" \
+				"${IMAGE}" "/crane-tmp/${IMAGE_VAR}.tar"
+	fi
+	# Then load the images into the container runtime cache as well.
+	sudo "${CONTAINER_RUNTIME}" load --quiet -i "${CONTAINER_CACHE_DIR}/${IMAGE_VAR}.tar"
 done

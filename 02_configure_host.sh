@@ -503,18 +503,14 @@ for IMAGE_VAR in $(env | grep -v "_LOCAL_IMAGE=" | grep "_IMAGE=" | grep -o "^[^
     if [[ "${LOCAL_IMAGE}" != "${IMAGE}" ]]; then
         sudo "${CONTAINER_RUNTIME}" rmi "${LOCAL_IMAGE}" > /dev/null 2>&1 || true
     fi
-    if [[ "${CONTAINER_RUNTIME}" == "podman" ]]; then
-        sudo "${CONTAINER_RUNTIME}" tag "${IMAGE}" "${LOCAL_IMAGE}"
-        sudo "${CONTAINER_RUNTIME}" push --quiet --tls-verify=false "${LOCAL_IMAGE}"
-    else
-        sudo "${CONTAINER_RUNTIME}" run --rm --network host \
-            -v "/${WORKING_DIR}/registries.conf:/etc/containers/registries.conf:ro" \
-            quay.io/skopeo/stable:latest \
-            copy \
-            --quiet \
-            --dest-tls-verify=false \
-            "docker://${IMAGE}" "docker://${LOCAL_IMAGE}"
-    fi
+
+    # Push preloaded images to local registry using crane
+    sudo "${CONTAINER_RUNTIME}" run --rm --network host \
+        -v "${CONTAINER_CACHE_DIR}:/crane-tmp" \
+        "${CRANE_IMAGE}" push \
+			--insecure \
+			--platform="${LOCAL_CONTAINER_PLATFORM}" \
+			"/crane-tmp/${IMAGE_VAR}.tar" "${LOCAL_IMAGE}"
 done
 
 # Start httpd-infra container
