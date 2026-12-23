@@ -152,6 +152,7 @@ The following table describes which branches are tested for different test trigg
 | test suffix  | CAPM3 branch | IPAM branch  | BMO branch/tag  |  Ironic-image tag | IPA branch    |
 | ------------ | ------------ | ------------ | --------------- |  ---------------- | ------------- |
 | main         | main         | main         | main            |  latest           | master        |
+| release-1-15 | release-1.15 | release-1.15 | release-0.15    |  release-39.0     | stable/2026.1 |
 | release-1-14 | release-1.14 | release-1.14 | release-0.14    |  release-37.0     | stable/2026.1 |
 | release-1-13 | release-1.13 | release-1.13 | release-0.13    |  release-35.0     | stable/2026.1 |
 | release-1-12 | release-1.12 | release-1.12 | release-0.12    |  release-33.0     | bugfix/11.3   |
