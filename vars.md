@@ -37,8 +37,8 @@ assured that they are persisted.
 | BMORELEASEBRANCH | BMO Release branch | "main", "release-0.5", "release-0.6", "release-0.8" | Set via jjb for CI, for local dev it gets default value based on CAPM3 branch |
 | BOOT_MODE  | Set libvirt firmware and BMH bootMode | "legacy", "UEFI", "UEFISecureBoot" | "UEFI" |
 | IMAGE_OS | OS of the image to boot the nodes from, overriden by IMAGE\_\* if set | "centos", "cirros", "FCOS", "ubuntu", "flatcar" | "centos" |
-| IMAGE_NAME | Image for target hosts deployment. Fixed per OS, no longer templated by KUBERNETES_VERSION (see note below) | | "CENTOS_10_NODE_IMAGE_K8S_v1.37.0.qcow2" |
-| IMAGE_LOCATION | Location of the image to download. Fixed per OS, no longer templated by KUBERNETES_VERSION (see note below) | | https://idknxc8t3pjc.objectstorage.eu-paris-1.oci.customer-oci.com/p/qBVVBPA7b72OTvcnLaKDkn7N4_YmWeVlBvaIsEnzX9EHGqBXQZyFxG15piXNjYot/n/idknxc8t3pjc/b/public-metal3-node-image-bucket/o |
+| IMAGE_NAME | Image for target hosts deployment. Fixed per OS, no longer templated by KUBERNETES_VERSION (see note below) | | "CENTOS_10_NODE_IMAGE_K8S_v1.38.0.qcow2" |
+| IMAGE_LOCATION | Location of the image to download. Fixed per OS, no longer templated by KUBERNETES_VERSION (see note below) | | TODO update when image building is finished |
 | IMAGE_USERNAME | Image username for ssh | | "metal3" |
 | CONTAINER_REGISTRY | Registry to pull metal3 container images from | | "quay.io" |
 | DOCKER_HUB_PROXY | Registry to pull docker hub images from | | "docker.io" |
@@ -56,8 +56,8 @@ assured that they are persisted.
 | BARE_METAL_PROVISIONER_INTERFACE | Cluster provisioning Interface | "ironicendpoint" | "ironicendpoint" |
 | POD_CIDR | Pod CIDR | "x.x.x.x/x" | "192.168.0.0/18" |
 | NODE_HOSTNAME_FORMAT | Node hostname format. This is a format string that must contain exactly one %d format field that will be replaced with an integer representing the number of the node. | "node-%d" | "node-%d" |
-| KUBERNETES_VERSION | Kubernetes version | "x.x.x" | "1.37.0" |
-| UPGRADED_K8S_VERSION | Upgraded Kubernetes version | "x.x.x" | "1.37.0" |
+| KUBERNETES_VERSION | Kubernetes version | "x.x.x" | "1.38.0" |
+| UPGRADED_K8S_VERSION | Upgraded Kubernetes version | "x.x.x" | "1.38.0" |
 | KUBERNETES_BINARIES_VERSION | Version of kubelet, kubeadm and kubectl | "x.x.x-xx" or "x.x.x" | same as KUBERNETES_VERSION |
 | KUBERNETES_BINARIES_CONFIG_VERSION | Version of kubelet.service and 10-kubeadm.conf files | "vx.x.x" | "v0.13.0" |
 | LIBVIRT_DOMAIN_TYPE | Which hypervisor to use for the virtual machines libvirt domain, default to kvm. It is possible to switch to qemu in case nested virtualization is not available, although it's considered experimental at this stage of development. | "kvm", "qemu" | "kvm" |
