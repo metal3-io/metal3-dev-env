@@ -287,7 +287,6 @@ export MAX_SURGE_VALUE="${MAX_SURGE_VALUE:-1}"
 export IRONIC_TAG="${IRONIC_TAG:-latest}"
 export BARE_METAL_OPERATOR_TAG="${BARE_METAL_OPERATOR_TAG:-latest}"
 export KEEPALIVED_TAG="${KEEPALIVED_TAG:-latest}"
-export IRSO_IRONIC_VERSION="${IRSO_IRONIC_VERSION:-latest}"
 
 # Docker Hub proxy registry (or docker.io if no proxy)
 export DOCKER_HUB_PROXY="${DOCKER_HUB_PROXY:-docker.io}"
@@ -356,7 +355,7 @@ elif [[ "${CAPM3RELEASEBRANCH}" = "release-1.15" ]]; then
   export BARE_METAL_OPERATOR_IMAGE=${BARE_METAL_OPERATOR_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/baremetal-operator:release-0.15"}
   export IRONIC_KEEPALIVED_IMAGE=${IRONIC_KEEPALIVED_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/keepalived:main_2026-08-03_8711a4306496d8c5cf12bbf1dc842e4603fe076d"}
   export IRONIC_IMAGE=${IRONIC_IMAGE:-"${CONTAINER_REGISTRY}/metal3-io/ironic:release-39.0"}
-  export IRSO_IRONIC_VERSION="39.0"
+  export IRSO_IRONIC_VERSION="${IRSO_IRONIC_VERSION:-39.0}"
   export IRSOBRANCH="${IRSOBRANCH:-release-0.12}"
   export IRSO_TAG="${IRSO_TAG:-release-0.12}"
   export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-release-0.15}}"
@@ -371,8 +370,9 @@ else
   export BMOBRANCH="${BMOBRANCH:-${BMORELEASEBRANCH:-main}}"
 fi
 
-# Apply the fallback only after release-specific defaults have been selected.
+# Apply fallbacks only after release-specific defaults have been selected.
 export IRSOBRANCH="${IRSOBRANCH:-main}"
+export IRSO_IRONIC_VERSION="${IRSO_IRONIC_VERSION:-latest}"
 
 # IPXE support image
 export IPXE_BUILDER_IMAGE="${IPXE_BUILDER_IMAGE:-${CONTAINER_REGISTRY}/metal3-io/ipxe-builder}"

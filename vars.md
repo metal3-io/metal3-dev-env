@@ -134,6 +134,10 @@ assured that they are persisted.
 `BRANCH` variables so make sure that RELEASE and BRANCH variables are
 not conflicting.
 
+For `CAPM3RELEASEBRANCH=release-1.15`, `IRSO_IRONIC_VERSION` defaults to `39.0`.
+Explicit overrides of this IrSO-managed Ironic version take precedence over the
+release-1.15 default. This does not change `IRONIC_IMAGE` or `IRONIC_IMAGE_BRANCH`.
+
 **NOTE** `IMAGE_NAME`/`IMAGE_LOCATION` defaults are pinned to a fixed image per
 `IMAGE_OS`, and are no longer templated by `KUBERNETES_VERSION`. This was a
 legacy pattern that only ever worked reliably against the Metal3 upstream CI
