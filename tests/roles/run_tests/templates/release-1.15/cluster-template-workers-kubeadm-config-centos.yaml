@@ -86,7 +86,7 @@ files:
 
       [vlan]
       flags=1
-      id=3
+      id={{ EXTERNAL_VLAN_ID }}
       parent={{ bmh_nic_names[0] }}
 
       [ipv4]

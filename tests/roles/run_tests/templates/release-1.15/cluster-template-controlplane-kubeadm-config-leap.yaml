@@ -53,7 +53,7 @@ files:
   content: |
     ! Configuration File for keepalived
 
-    script k8s_api_check {
+    vrrp_script k8s_api_check {
         script "curl -sk https://127.0.0.1:6443/healthz"
         interval 5
         timeout 5
