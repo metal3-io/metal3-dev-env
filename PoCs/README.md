@@ -103,25 +103,25 @@ Run this PoC or review code changes at [hostnetworkless-ironic-metallb](https://
 
   ```yaml
   apiVersion: v1
-   kind: Service
-   metadata:
-     name: ironic
-     annotations:
-       metallb.universe.tf/loadBalancerIPs: 172.22.0.2
-   spec:
-     ports:
-     - name: ironic
-       port: 6385
-       targetPort: 6385
-     - name: inspector
-       port: 5050
-       targetPort: 5050
-     - name: httpd
-       port: 6180
-       targetPort: 6180
-     selector:
-       name: ironic
-     type: LoadBalancer
+  kind: Service
+  metadata:
+    name: ironic
+    annotations:
+      metallb.universe.tf/loadBalancerIPs: 172.22.0.2
+  spec:
+    ports:
+    - name: ironic
+      port: 6385
+      targetPort: 6385
+    - name: inspector
+      port: 5050
+      targetPort: 5050
+    - name: httpd
+      port: 6180
+      targetPort: 6180
+    selector:
+      name: ironic
+    type: LoadBalancer
   ```
 
 1. **Edit Ironic ConfigMap:**
