@@ -199,12 +199,21 @@ EOF
     sudo ip link add ironicendpoint type veth peer name ironic-peer
     sudo ip link set ironic-peer master provisioning
 
+    # Always assign the base provisioner IP. The cluster provisioner IP (VIP)
+    # is pinned on the host only when Ironic runs as local host containers
+    # (USE_IRSO=false on kind, the pre-IRSO behavior). With IRSO, keepalived
+    # in the kind node owns the VIP; pinning it here too would duplicate it on
+    # the provisioning bridge and send Ironic traffic to the host.
     if [[ "${BARE_METAL_PROVISIONER_SUBNET_IPV6_ONLY}" = "true" ]]; then
         sudo ip -6 addr add dev ironicendpoint "${BARE_METAL_PROVISIONER_IP}"/"${BARE_METAL_PROVISIONER_CIDR}"
-        sudo ip -6 addr add dev ironicendpoint "${CLUSTER_BARE_METAL_PROVISIONER_IP}"/32
+        if [[ "${USE_IRSO}" != "true" ]]; then
+            sudo ip -6 addr add dev ironicendpoint "${CLUSTER_BARE_METAL_PROVISIONER_IP}"/32
+        fi
     else
         sudo ip addr add dev ironicendpoint "${BARE_METAL_PROVISIONER_IP}"/"${BARE_METAL_PROVISIONER_CIDR}"
-        sudo ip addr add dev ironicendpoint "${CLUSTER_BARE_METAL_PROVISIONER_IP}"/32
+        if [[ "${USE_IRSO}" != "true" ]]; then
+            sudo ip addr add dev ironicendpoint "${CLUSTER_BARE_METAL_PROVISIONER_IP}"/32
+        fi
     fi
     sudo ip link set ironicendpoint up
     sudo ip link set ironic-peer up
